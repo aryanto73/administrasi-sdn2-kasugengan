@@ -1,6 +1,4 @@
-// Isi dengan Project URL dan anon/public key dari Supabase.
-// Jangan pernah menaruh service_role key di file frontend.
 window.SCHOOL_CONFIG = {
-  url: "YOUR_SUPABASE_PROJECT_URL",
-  anonKey: "YOUR_SUPABASE_ANON_PUBLIC_KEY"
+  url: "https://administrasi-sdn2-kasugengan-kidul.supabase.co",
+  anonKey: "sb_publishable_d8WUhd1GcUme0-M3nH9d5g_-4gjAyNw"
 };
