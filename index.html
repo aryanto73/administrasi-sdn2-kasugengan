@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <title>Administrasi Sekolah | SD Negeri 2 Kasugengan Kidul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <style>
+    :root{--green:#123b32;--green2:#1d5b4b;--mint:#e7f2ec;--paper:#f5f7f5;--ink:#18231f;--muted:#718078;--line:#e4eae5;--white:#fff;--red:#b83232;--gold:#b88732;--shadow:0 12px 35px #173b2b0d}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+    .layout{min-height:100vh;display:grid;grid-template-columns:258px 1fr}.sidebar{background:var(--green);color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;gap:12px;align-items:center;padding:3px 8px}.crest{width:42px;height:42px;border-radius:13px;background:#ffffff1b;display:grid;place-items:center;font-size:22px}.brand strong{font:800 13px "Plus Jakarta Sans";line-height:1.35;display:block}.brand small{color:#b8d1c6;font-size:10px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#9cb9ad;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#d6e5de;text-align:left;padding:12px;border-radius:10px;font-weight:600;font-size:13px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#ffffff19;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #ffffff24;padding:16px 8px 0;color:#b8d1c6;font-size:11px;line-height:1.6}
+    main{min-width:0}.topbar{height:75px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}.topbar h1{font:700 17px "Plus Jakarta Sans";margin:0}.topbar p{font-size:11px;color:var(--muted);margin:4px 0 0}.user-area{display:flex;align-items:center;gap:12px}.avatar{width:35px;height:35px;background:var(--mint);color:var(--green);border-radius:50%;display:grid;place-items:center;font-weight:700}.user-label{font-size:12px;font-weight:700}.user-label small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.content{padding:29px 34px 50px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:23px}.welcome h2{font:800 23px "Plus Jakarta Sans";margin:0 0 6px}.welcome p{margin:0;color:var(--muted);font-size:13px}.date{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 13px}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:23px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--mint);display:grid;place-items:center;font-size:17px}.stat strong{font:800 27px "Plus Jakarta Sans";display:block;margin:12px 0 3px}.stat small{color:var(--muted);font-size:11px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:19px 20px;border-bottom:1px solid var(--line);gap:12px}.panel-head h3{font:700 14px "Plus Jakarta Sans";margin:0}.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.panel-body{padding:20px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.search{min-width:210px;flex:1}.field, input,select{border:1px solid #dce4de;border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);outline:none;font-size:12px;width:100%}.field:focus,input:focus,select:focus{border-color:#5c9a7e;box-shadow:0 0 0 3px #5c9a7e1c}.btn{border:0;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:var(--green2);color:#fff}.primary:hover{background:var(--green)}.light{background:var(--mint);color:var(--green)}.danger{background:#fff0f0;color:var(--red)}.muted-btn{background:#f0f3f1;color:#4b5b52}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;background:#fafcfb;color:#75827a;font-size:10px;letter-spacing:.5px;text-transform:uppercase;padding:12px 17px;border-bottom:1px solid var(--line)}td{font-size:12px;padding:14px 17px;border-bottom:1px solid #edf1ee}tbody tr:hover{background:#fbfdfb}.tag{padding:5px 8px;border-radius:20px;background:var(--mint);color:var(--green);font-size:10px;font-weight:700}.actions{display:flex;gap:6px}.mini{border:0;border-radius:7px;padding:6px 8px;font-size:11px;background:#f0f3f1}.empty{text-align:center;color:var(--muted);padding:35px;font-size:12px}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 15%,#e3eee7,transparent 35%),var(--paper)}.login-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:0 25px 80px #173b2b15}.login-logo{width:54px;height:54px;background:var(--green);color:#fff;border-radius:15px;display:grid;place-items:center;font-size:26px;margin-bottom:22px}.login-card h1{font:800 20px "Plus Jakarta Sans";margin:0 0 8px}.login-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 22px}.form-group{display:grid;gap:7px;margin-bottom:14px}.form-group label{font-size:11px;font-weight:700;color:#536158}.login-card .btn{width:100%;padding:12px;margin-top:5px}.note{font-size:10px!important;color:var(--muted);margin-top:17px!important}.modal-back{position:fixed;inset:0;background:#10251db3;z-index:8;display:grid;place-items:center;padding:18px}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{font:700 16px "Plus Jakarta Sans";margin:0}.close{border:0;background:#f0f3f1;border-radius:8px;padding:7px 10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-grid .full{grid-column:1/-1}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.notice{padding:11px 13px;border-radius:9px;background:#fff7e8;color:#795a1c;font-size:11px;line-height:1.5;margin-bottom:17px}.toast{position:fixed;right:22px;bottom:22px;background:#183e32;color:#fff;padding:12px 16px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);z-index:20;max-width:320px}.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.report-card{border:1px solid var(--line);border-radius:12px;padding:17px}.report-card h4{font:700 13px "Plus Jakarta Sans";margin:0 0 7px}.report-card p{font-size:11px;color:var(--muted);line-height:1.5;min-height:33px}.mobile-menu{display:none}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:5;left:-270px;top:0;bottom:0;width:258px;transition:left .2s}.sidebar.open{left:0}.mobile-menu{display:inline-flex;border:0;background:#edf3ef;border-radius:8px;padding:8px;margin-right:10px}.topbar{padding:0 18px}.content{padding:22px 18px 40px}.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.cards{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.welcome{align-items:start;gap:10px;flex-direction:column}.date{display:none}.topbar h1{font-size:13px}.user-label{display:none}.panel-head{align-items:flex-start;flex-direction:column}.toolbar{width:100%}.search{min-width:100%}.report-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.content{padding-left:12px;padding-right:12px}}
+  </style>
+</head>
+<body>
+<div id="loginScreen" class="login-wrap">
+  <form class="login-card" id="loginForm">
+    <div class="login-logo">🏫</div>
+    <h1>Administrasi Sekolah</h1>
+    <p>SD NEGERI 2 KASUGENGAN KIDUL<br>Silakan masuk untuk mengelola data sekolah.</p>
+    <div class="form-group"><label>Email</label><input id="email" type="email" required placeholder="admin@sekolah.sch.id"></div>
+    <div class="form-group"><label>Password</label><input id="password" type="password" required placeholder="Masukkan password"></div>
+    <button class="btn primary" type="submit">Masuk ke Dashboard →</button>
+    <p class="note">Akun admin dibuat melalui menu Authentication di dashboard Supabase. Website ini tidak menyediakan pendaftaran publik.</p>
+    <div id="loginError" class="notice hidden"></div>
+  </form>
+</div>
+<div id="app" class="layout hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="crest">🏫</div><div><strong>SDN 2 KASUGENGAN<br>KIDUL</strong><small>Sistem Administrasi Sekolah</small></div></div>
+    <div><div class="nav-label">MENU UTAMA</div><nav class="nav">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+      <button data-page="teachers"><span class="ico">♙</span>Data Guru</button>
+      <button data-page="students"><span class="ico">♧</span>Data Siswa</button>
+      <button data-page="classes"><span class="ico">▤</span>Data Kelas</button>
+      <button data-page="attendance"><span class="ico">▣</span>Absensi QR Siswa</button>
+      <button data-page="reports"><span class="ico">▧</span>Laporan</button>
+    </nav></div>
+    <div class="side-bottom">Sistem Informasi Administrasi Sekolah<br>SD Negeri 2 Kasugengan Kidul<br><span id="connectionLabel">Memeriksa koneksi…</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div style="display:flex;align-items:center"><button class="mobile-menu" id="mobileMenu">☰</button><div><h1 id="pageTitle">Dashboard</h1><p>SD Negeri 2 Kasugengan Kidul</p></div></div><div class="user-area"><div class="avatar">A</div><div class="user-label"><span id="userEmail">Administrator</span><small>Administrator</small></div><button class="btn muted-btn" id="logoutBtn">Keluar</button></div></header>
+    <section class="content">
+      <div id="dashboardPage">
+        <div class="welcome"><div><h2>Selamat datang 👋</h2><p>Ringkasan data administrasi sekolah Anda.</p></div><div class="date" id="today"></div></div>
+        <div class="cards">
+          <div class="stat"><div class="stat-head">Total Guru <span class="stat-icon">♙</span></div><strong id="countTeachers">—</strong><small>Data tenaga pendidik</small></div>
+          <div class="stat"><div class="stat-head">Total Siswa <span class="stat-icon">♧</span></div><strong id="countStudents">—</strong><small>Data peserta didik</small></div>
+          <div class="stat"><div class="stat-head">Jumlah Kelas <span class="stat-icon">▤</span></div><strong id="countClasses">—</strong><small>Rombongan belajar</small></div>
+          <div class="stat"><div class="stat-head">Siswa Laki-laki <span class="stat-icon">◉</span></div><strong id="countMale">—</strong><small>Menurut data jenis kelamin</small></div>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Ringkasan Sekolah</h3><p>Informasi singkat dari database sekolah.</p></div><button class="btn light" onclick="loadAll()">↻ Perbarui Data</button></div><div class="panel-body" style="font-size:12px;color:var(--muted);line-height:1.8">Gunakan menu di sebelah kiri untuk mengelola data guru, siswa, kelas, serta membuat laporan. Pastikan data yang dimasukkan sudah benar dan sesuai dokumen sekolah.</div></div>
+      </div>
+      <div id="dataPage" class="hidden">
+        <div class="panel"><div class="panel-head"><div><h3 id="tableTitle">Data</h3><p id="tableDesc">Kelola data sekolah.</p></div><div class="toolbar"><input id="searchInput" class="search" placeholder="Cari data…"><button class="btn light" id="exportBtn">↓ Excel/CSV</button><button class="btn primary" id="addBtn">＋ Tambah Data</button></div></div><div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div></div>
+      </div>
+
+      <div id="attendancePage" class="hidden">
+        <div class="welcome"><div><h2>Absensi Siswa dengan QR Code</h2><p>Pindai QR Code siswa menggunakan kamera HP atau cetak kartu QR siswa.</p></div></div>
+        <div class="notice">Setiap siswa memiliki QR Code unik. Pastikan QR Code hanya diberikan kepada siswa yang bersangkutan. Pemindaian mencatat kehadiran pada tanggal hari ini; pemindaian berulang pada hari yang sama akan memperbarui catatan siswa tersebut, bukan membuat duplikasi.</div>
+        <div class="report-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:15px">
+          <div class="panel"><div class="panel-head"><div><h3>📷 Pindai QR Code</h3><p>Arahkan kamera ke QR Code pada kartu siswa.</p></div></div><div class="panel-body">
+            <div id="qr-reader" style="width:100%;max-width:420px;margin:0 auto 12px"></div>
+            <div class="toolbar"><button class="btn primary" id="startScanBtn">Mulai Kamera</button><button class="btn muted-btn" id="stopScanBtn">Hentikan Kamera</button></div>
+            <p id="scanMessage" style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:0">Kamera akan meminta izin akses setelah tombol Mulai Kamera ditekan. Gunakan HTTPS saat website sudah online.</p>
+          </div></div>
+          <div class="panel"><div class="panel-head"><div><h3>🎫 Buat / Cetak QR Siswa</h3><p>Pilih siswa untuk membuat QR Code unik.</p></div></div><div class="panel-body">
+            <div class="form-group"><label>Pilih Siswa</label><select id="qrStudentSelect"><option value="">Memuat data siswa…</option></select></div>
+            <div id="studentQr" style="min-height:180px;display:grid;place-items:center;border:1px dashed #dce4de;border-radius:10px;margin:12px 0;padding:12px"><span style="font-size:12px;color:var(--muted)">QR Code akan tampil di sini.</span></div>
+            <div class="toolbar"><button class="btn light" id="makeQrBtn">Buat QR Code</button><button class="btn muted-btn" id="printQrBtn">Cetak QR</button></div>
+            <p style="font-size:10px;color:var(--muted);line-height:1.5">QR Code berisi kode identifikasi acak, bukan NISN atau data pribadi siswa.</p>
+          </div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Rekap Absensi Hari Ini</h3><p id="attendanceDateLabel"></p></div><div class="toolbar"><button class="btn light" id="refreshAttendanceBtn">↻ Perbarui</button><button class="btn light" id="exportAttendanceBtn">↓ Unduh CSV</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama Siswa</th><th>Kelas</th><th>Waktu Scan</th><th>Status</th></tr></thead><tbody id="attendanceBody"><tr><td colspan="5" class="empty">Memuat absensi…</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+      <div id="reportsPage" class="hidden">
+        <div class="welcome"><div><h2>Laporan Sekolah</h2><p>Unduh rekapitulasi data dalam format CSV yang dapat dibuka di Excel.</p></div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Unduh Laporan</h3><p>Pilih data yang ingin diekspor.</p></div></div><div class="panel-body"><div class="report-grid">
+          <div class="report-card"><h4>📋 Laporan Data Guru</h4><p>Rekap seluruh guru dan tenaga pendidik.</p><button class="btn light" onclick="exportTable('teachers')">Unduh CSV</button></div>
+          <div class="report-card"><h4>🎒 Laporan Data Siswa</h4><p>Rekap siswa beserta kelas dan jenis kelamin.</p><button class="btn light" onclick="exportTable('students')">Unduh CSV</button></div>
+          <div class="report-card"><h4>🏫 Laporan Data Kelas</h4><p>Rekap kelas dan wali kelas.</p><button class="btn light" onclick="exportTable('classes')">Unduh CSV</button></div>
+        </div></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="modalBack" class="modal-back hidden"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Tambah Data</h3><button class="close" id="closeModal">✕</button></div><form id="dataForm"><div id="formFields" class="form-grid"></div><div class="form-actions"><button type="button" class="btn muted-btn" id="cancelModal">Batal</button><button type="submit" class="btn primary">Simpan Data</button></div></form></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="config.js"></script>
+<script>
+const CONFIG = window.SCHOOL_CONFIG || {};
+let supabaseClient=null, currentPage='dashboard', currentRows=[], editingId=null;
+const specs={
+ teachers:{title:'Data Guru',desc:'Data guru dan tenaga kependidikan.',table:'teachers',fields:[['nip','NIP / NUPTK','text'],['name','Nama Lengkap','text',true],['gender','Jenis Kelamin','select',['Laki-laki','Perempuan']],['position','Jabatan','text'],['subject','Mata Pelajaran','text'],['phone','Nomor HP','tel'],['status','Status','select',['Aktif','Tidak Aktif']]],cols:[['nip','NIP / NUPTK'],['name','Nama'],['position','Jabatan'],['subject','Mapel'],['phone','Nomor HP'],['status','Status']]},
+ students:{title:'Data Siswa',desc:'Data peserta didik dan rombongan belajar.',table:'students',fields:[['nis','NIS','text'],['nisn','NISN','text'],['name','Nama Lengkap','text',true],['gender','Jenis Kelamin','select',['Laki-laki','Perempuan']],['birth_place','Tempat Lahir','text'],['birth_date','Tanggal Lahir','date'],['class_id','Kelas','class'],['address','Alamat','text'],['parent_name','Nama Orang Tua / Wali','text'],['phone','Nomor HP Wali','tel'],['status','Status','select',['Aktif','Lulus','Pindah','Tidak Aktif']]],cols:[['nis','NIS'],['nisn','NISN'],['name','Nama'],['gender','Jenis Kelamin'],['class_name','Kelas'],['status','Status']]},
+ classes:{title:'Data Kelas',desc:'Data rombongan belajar dan wali kelas.',table:'school_classes',fields:[['name','Nama Kelas','text',true],['grade','Tingkat','select',['1','2','3','4','5','6']],['academic_year','Tahun Ajaran','text'],['homeroom_teacher_id','Wali Kelas','teacher'],['room','Ruang Kelas','text']],cols:[['name','Nama Kelas'],['grade','Tingkat'],['academic_year','Tahun Ajaran'],['teacher_name','Wali Kelas'],['room','Ruang Kelas']]}
+};
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function ready(){return CONFIG.url&&CONFIG.anonKey&& !CONFIG.url.includes('YOUR_') && !CONFIG.anonKey.includes('YOUR_')}
+function showLogin(){document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('app').classList.add('hidden')}
+function showApp(user){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('userEmail').textContent=user.email||'Administrator';loadAll()}
+async function init(){
+ document.getElementById('today').textContent=new Intl.DateTimeFormat('id-ID',{dateStyle:'full'}).format(new Date());
+ if(!ready()){document.getElementById('loginError').textContent='Konfigurasi Supabase belum diisi. Buka config.js dan masukkan Project URL serta anon/public key.';document.getElementById('loginError').classList.remove('hidden');return}
+ supabaseClient=window.supabase.createClient(CONFIG.url,CONFIG.anonKey);
+ document.getElementById('connectionLabel').textContent='Database terhubung';
+ const {data:{session}}=await supabaseClient.auth.getSession();if(session)showApp(session.user);
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session)showApp(session.user);else showLogin()});
+}
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!supabaseClient)return;const {error}=await supabaseClient.auth.signInWithPassword({email:email.value,password:password.value});if(error){loginError.textContent=error.message;loginError.classList.remove('hidden')}});
+document.getElementById('logoutBtn').onclick=async()=>{await supabaseClient.auth.signOut();showLogin()};
+document.getElementById('mobileMenu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+function navigate(page){currentPage=page;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('dashboardPage').classList.toggle('hidden',page!=='dashboard');document.getElementById('dataPage').classList.toggle('hidden',!specs[page]);document.getElementById('reportsPage').classList.toggle('hidden',page!=='reports');document.getElementById('attendancePage').classList.toggle('hidden',page!=='attendance');document.getElementById('pageTitle').textContent=page==='dashboard'?'Dashboard':page==='reports'?'Laporan':page==='attendance'?'Absensi QR Siswa':specs[page].title;document.getElementById('sidebar').classList.remove('open');if(specs[page])renderTable(page);if(page==='attendance')loadAttendancePage()}
+async function fetchRows(key){const {data,error}=await supabaseClient.from(specs[key].table).select('*').order('created_at',{ascending:false});if(error)throw error;return data||[]}
+async function loadAll(){if(!supabaseClient)return;try{const [t,s,c]=await Promise.all([fetchRows('teachers'),fetchRows('students'),fetchRows('classes')]);document.getElementById('countTeachers').textContent=t.length;document.getElementById('countStudents').textContent=s.length;document.getElementById('countClasses').textContent=c.length;document.getElementById('countMale').textContent=s.filter(x=>x.gender==='Laki-laki').length;if(specs[currentPage])renderTable(currentPage)}catch(e){notify('Gagal memuat data: '+e.message)}}
+async function enriched(key){let rows=await fetchRows(key);if(key==='students'){const c=await fetchRows('classes');rows=rows.map(r=>({...r,class_name:c.find(x=>x.id===r.class_id)?.name||'-'}))}if(key==='classes'){const t=await fetchRows('teachers');rows=rows.map(r=>({...r,teacher_name:t.find(x=>x.id===r.homeroom_teacher_id)?.name||'-'}))}return rows}
+async function renderTable(key){const spec=specs[key];document.getElementById('tableTitle').textContent=spec.title;document.getElementById('tableDesc').textContent=spec.desc;document.getElementById('searchInput').value='';document.getElementById('tableHead').innerHTML='<tr>'+spec.cols.map(c=>`<th>${c[1]}</th>`).join('')+'<th>Aksi</th></tr>';try{currentRows=await enriched(key);drawRows(key)}catch(e){document.getElementById('tableBody').innerHTML=`<tr><td colspan="10" class="empty">Tidak dapat memuat data: ${esc(e.message)}</td></tr>`}}
+function drawRows(key){const q=(document.getElementById('searchInput').value||'').toLowerCase();const spec=specs[key];const rows=currentRows.filter(r=>Object.values(r).some(v=>String(v??'').toLowerCase().includes(q)));document.getElementById('tableBody').innerHTML=rows.length?rows.map(r=>`<tr>${spec.cols.map(c=>`<td>${c[0]==='status'?`<span class="tag">${esc(r[c[0]])}</span>`:esc(r[c[0]])}</td>`).join('')}<td><div class="actions"><button class="mini" onclick="editRow('${r.id}')">Edit</button><button class="mini" style="color:#b83232" onclick="deleteRow('${r.id}')">Hapus</button></div></td></tr>`).join(''):`<tr><td colspan="${spec.cols.length+1}" class="empty">Belum ada data. Klik “Tambah Data” untuk memulai.</td></tr>`}
+document.getElementById('searchInput').addEventListener('input',()=>{if(specs[currentPage])drawRows(currentPage)});
+document.getElementById('addBtn').onclick=()=>openModal();
+document.getElementById('closeModal').onclick=document.getElementById('cancelModal').onclick=closeModal;
+function closeModal(){document.getElementById('modalBack').classList.add('hidden')}
+async function openModal(row=null){editingId=row?.id||null;const key=currentPage,spec=specs[key];document.getElementById('modalTitle').textContent=(row?'Edit ':'Tambah ')+spec.title;const fields=[];for(const f of spec.fields){let [name,label,type,required,opts]=f;let value=row?.[name]??'';let input='';if(type==='select')input=`<select name="${name}" ${required?'required':''}><option value="">Pilih…</option>${opts.map(o=>`<option ${String(value)===o?'selected':''}>${o}</option>`).join('')}</select>`;else if(type==='class'||type==='teacher'){let options=await fetchRows(type==='class'?'classes':'teachers');input=`<select name="${name}"><option value="">Pilih…</option>${options.map(o=>`<option value="${o.id}" ${value===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}</select>`}else input=`<input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='date'?'':''}>`;fields.push(`<div class="${name==='address'?'full':''}"><label style="display:block;font-size:11px;font-weight:700;margin-bottom:6px">${label}${required?' *':''}</label>${input}</div>`)}document.getElementById('formFields').innerHTML=fields.join('');document.getElementById('modalBack').classList.remove('hidden')}
+async function editRow(id){const row=currentRows.find(r=>r.id===id);await openModal(row)}
+document.getElementById('dataForm').onsubmit=async e=>{e.preventDefault();const spec=specs[currentPage];const payload=Object.fromEntries(new FormData(e.target).entries());Object.keys(payload).forEach(k=>{if(payload[k]==='')payload[k]=null});try{const query=editingId?supabaseClient.from(spec.table).update(payload).eq('id',editingId):supabaseClient.from(spec.table).insert(payload);const {error}=await query;if(error)throw error;closeModal();notify('Data berhasil disimpan.');await loadAll()}catch(err){notify('Gagal menyimpan: '+err.message)}};
+async function deleteRow(id){if(!confirm('Yakin ingin menghapus data ini?'))return;try{const {error}=await supabaseClient.from(specs[currentPage].table).delete().eq('id',id);if(error)throw error;notify('Data berhasil dihapus.');await loadAll()}catch(e){notify('Gagal menghapus: '+e.message)}}
+function csvCell(v){let s=String(v??'');return '"'+s.replace(/"/g,'""')+'"'}
+async function exportTable(key){try{const rows=await enriched(key);if(!rows.length){notify('Belum ada data untuk diekspor.');return}const cols=specs[key].cols;const csv='\uFEFF'+[cols.map(c=>csvCell(c[1])).join(';'),...rows.map(r=>cols.map(c=>csvCell(r[c[0]])).join(';'))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`laporan-${key}-${new Date().toISOString().slice(0,10)}.csv`;a.click();URL.revokeObjectURL(a.href)}catch(e){notify('Gagal ekspor: '+e.message)}}
+document.getElementById('exportBtn').onclick=()=>exportTable(currentPage);
+
+// ===== MODUL ABSENSI QR SISWA =====
+let qrScanner = null;
+let qrCurrentStudent = null;
+function localDateISO(){const d=new Date();const offset=d.getTimezoneOffset();return new Date(d.getTime()-offset*60000).toISOString().slice(0,10)}
+async function loadAttendancePage(){
+  document.getElementById('attendanceDateLabel').textContent='Tanggal: '+new Intl.DateTimeFormat('id-ID',{dateStyle:'full'}).format(new Date());
+  try{
+    const students=await fetchRows('students');
+    const sel=document.getElementById('qrStudentSelect');
+    sel.innerHTML='<option value="">Pilih nama siswa…</option>'+students.map(s=>`<option value="${s.id}">${esc(s.nis||'-')} — ${esc(s.name)}</option>`).join('');
+    await refreshAttendance();
+  }catch(e){notify('Gagal memuat modul absensi: '+e.message)}
+}
+async function refreshAttendance(){
+  const today=localDateISO();
+  const {data,error}=await supabaseClient.from('attendance')
+    .select('id,attendance_time,status,students(nis,name,class_id)')
+    .eq('attendance_date',today).order('attendance_time',{ascending:false});
+  if(error){document.getElementById('attendanceBody').innerHTML=`<tr><td colspan="5" class="empty">Tabel absensi belum tersedia. Jalankan pembaruan schema.sql di Supabase.</td></tr>`;return}
+  const classes=await fetchRows('classes');
+  const body=document.getElementById('attendanceBody');
+  body.innerHTML=data.length?data.map(a=>`<tr><td>${esc(a.students?.nis||'-')}</td><td>${esc(a.students?.name||'Siswa')}</td><td>${esc(classes.find(c=>c.id===a.students?.class_id)?.name||'-')}</td><td>${new Date(a.attendance_time).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</td><td><span class="tag">${esc(a.status)}</span></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Belum ada absensi tercatat hari ini.</td></tr>';
+}
+async function recordAttendance(token){
+  try{
+    const {data:student,error:findError}=await supabaseClient.from('students').select('id,name,nis').eq('qr_token',token).maybeSingle();
+    if(findError)throw findError;
+    if(!student){document.getElementById('scanMessage').textContent='QR Code tidak dikenal. Pastikan menggunakan QR dari kartu siswa sekolah.';return}
+    const {error}=await supabaseClient.from('attendance').upsert({
+      student_id:student.id,attendance_date:localDateISO(),attendance_time:new Date().toISOString(),status:'Hadir'
+    },{onConflict:'student_id,attendance_date'});
+    if(error)throw error;
+    document.getElementById('scanMessage').textContent='Berhasil: '+student.name+' ('+(student.nis||'tanpa NIS')+') tercatat HADIR.';
+    notify(student.name+' berhasil dicatat hadir.');
+    await refreshAttendance();
+  }catch(e){document.getElementById('scanMessage').textContent='Gagal mencatat absensi: '+e.message;notify('Absensi gagal disimpan.')}
+}
+async function startQrScanner(){
+  if(!window.Html5Qrcode){notify('Library pemindai QR belum berhasil dimuat. Periksa koneksi internet.');return}
+  try{
+    if(!qrScanner)qrScanner=new Html5Qrcode('qr-reader');
+    await qrScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},async decodedText=>{
+      await qrScanner.pause(true);
+      await recordAttendance(decodedText);
+      setTimeout(()=>{if(qrScanner)qrScanner.resume()},1800);
+    });
+    document.getElementById('scanMessage').textContent='Kamera aktif. Arahkan ke QR Code siswa.';
+  }catch(e){document.getElementById('scanMessage').textContent='Tidak dapat membuka kamera: '+e+'. Pastikan izin kamera diberikan dan situs menggunakan HTTPS.'}
+}
+async function stopQrScanner(){if(qrScanner){try{if(qrScanner.isScanning)await qrScanner.stop();}catch(e){}document.getElementById('scanMessage').textContent='Kamera dihentikan.'}}
+document.getElementById('startScanBtn').onclick=startQrScanner;
+document.getElementById('stopScanBtn').onclick=stopQrScanner;
+document.getElementById('refreshAttendanceBtn').onclick=refreshAttendance;
+document.getElementById('makeQrBtn').onclick=async()=>{
+  const id=document.getElementById('qrStudentSelect').value;
+  if(!id){notify('Pilih siswa terlebih dahulu.');return}
+  try{
+    const {data:student,error}=await supabaseClient.from('students').select('id,name,nis,qr_token').eq('id',id).single();
+    if(error)throw error;
+    if(!student.qr_token)throw new Error('Kode QR siswa belum dibuat. Jalankan schema SQL terbaru.');
+    qrCurrentStudent=student;
+    const target=document.getElementById('studentQr');target.innerHTML='';
+    new QRCode(target,{text:student.qr_token,width:180,height:180,colorDark:'#123b32',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+    const caption=document.createElement('div');caption.style.cssText='text-align:center;font-size:12px;line-height:1.5;margin-top:8px';caption.innerHTML='<strong>'+esc(student.name)+'</strong><br>NIS: '+esc(student.nis||'-');
+    target.appendChild(caption);
+  }catch(e){notify('Tidak dapat membuat QR: '+e.message)}
+};
+document.getElementById('printQrBtn').onclick=()=>{
+  if(!qrCurrentStudent){notify('Buat QR Code terlebih dahulu.');return}
+  const qr=document.querySelector('#studentQr canvas')||document.querySelector('#studentQr img');
+  if(!qr){notify('QR Code belum tersedia.');return}
+  const src=qr.tagName==='CANVAS'?qr.toDataURL('image/png'):qr.src;
+  const w=window.open('','_blank');
+  w.document.write('<html><head><title>Kartu QR Siswa</title></head><body style="font-family:Arial;text-align:center;padding:30px"><h2>SD NEGERI 2 KASUGENGAN KIDUL</h2><p>KARTU IDENTITAS ABSENSI SISWA</p><img src="'+src+'" style="width:220px;height:220px"><h3>'+esc(qrCurrentStudent.name)+'</h3><p>NIS: '+esc(qrCurrentStudent.nis||'-')+'</p><script>window.onload=()=>window.print()<\/script></body></html>');
+  w.document.close();
+};
+document.getElementById('exportAttendanceBtn').onclick=async()=>{
+  try{
+    const today=localDateISO();
+    const {data,error}=await supabaseClient.from('attendance').select('attendance_time,status,students(nis,name,class_id)').eq('attendance_date',today).order('attendance_time');
+    if(error)throw error;
+    const classes=await fetchRows('classes');
+    const rows=[['NIS','Nama Siswa','Kelas','Tanggal','Waktu','Status'],...data.map(a=>[a.students?.nis||'',a.students?.name||'',classes.find(c=>c.id===a.students?.class_id)?.name||'',today,new Date(a.attendance_time).toLocaleTimeString('id-ID'),a.status])];
+    const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='absensi-harian-'+today+'.csv';a.click();URL.revokeObjectURL(a.href);
+  }catch(e){notify('Gagal ekspor absensi: '+e.message)}
+};
+
+init();
+</script>
+</body></html>
